@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Classic Text Maker</title>
+  <meta name="description"
+    content="Create TikTok-style classic text captions with rounded stepped backgrounds. Export as transparent PNG." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TikTok Classic Text Maker home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>TIKTOK CLASSIC TEXT<br /><em>CAPTION MAKER</em></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="autosave"><span></span> Live preview</span>
+        <button class="export-button" id="exportButton"><span>↓</span> Export PNG</button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="sidebar" aria-label="Text style controls">
+        <div class="panel-heading">
+          <!-- <p class="eyebrow">TEXT MAKER</p> -->
+          <h1>Style your<br />caption.</h1>
+        </div>
+
+        <label class="field field-text">
+          <span class="field-label">Caption text</span>
+          <textarea id="textInput" rows="5" spellcheck="true">See how the
+background curves
+sightly as it
+transitions from one line to the next?</textarea>
+          <span class="field-hint">Press Enter for a new line. Each line gets its own rounded step.</span>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Font</span>
+            <button type="button" class="font-picker-trigger" id="fontPickerTrigger">DM Sans</button>
+          </label>
+          <label class="field compact-field">
+            <span class="field-label">Weight</span>
+            <select id="fontWeight">
+              <option value="800">Extra Bold</option>
+              <option value="700">Bold</option>
+              <option value="600">Semibold</option>
+              <option value="500">Medium</option>
+              <option value="400">Regular</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field range-field">
+          <span class="field-label"><span>Font size</span><output id="fontSizeOutput">74 px</output></span>
+          <input id="fontSize" type="range" min="32" max="150" value="74" />
+        </label>
+
+        <div class="field-row">
+          <label class="field range-field">
+            <span class="field-label"><span>Letter spacing</span><output id="letterSpacingOutput">0 px</output></span>
+            <input id="letterSpacing" type="range" min="-2" max="12" value="0" />
+          </label>
+          <label class="field range-field">
+            <span class="field-label"><span>V. padding</span><output id="innerPaddingOutput">20 px</output></span>
+            <input id="innerPadding" type="range" min="4" max="60" value="20" />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field color-field">
+            <span class="field-label">Text color</span>
+            <span class="color-input"><input id="textColor" type="color" value="#50596e" /><b
+                id="textColorValue">#50596E</b></span>
+          </label>
+          <label class="field color-field">
+            <span class="field-label">Fill color</span>
+            <span class="color-input"><input id="cardColor" type="color" value="#f3f4f7" /><b
+                id="cardColorValue">#F3F4F7</b></span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+        <div class="field-label spacing-label">SPACING</div>
+        <div class="field-row">
+          <label class="field range-field">
+            <span class="field-label"><span>H. padding</span><output id="paddingOutput">30 px</output></span>
+            <input id="padding" type="range" min="10" max="80" value="30" />
+          </label>
+          <label class="field range-field">
+            <span class="field-label"><span>Roundness</span><output id="radiusOutput">16 px</output></span>
+            <input id="radius" type="range" min="0" max="42" value="16" />
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field range-field">
+            <span class="field-label"><span>Line spacing</span><output id="lineGapOutput">-8 px</output></span>
+            <input id="lineGap" type="range" min="-20" max="28" value="-8" />
+          </label>
+          <label class="field range-field">
+            <span class="field-label"><span>Shadow</span><output id="shadowOutput">9%</output></span>
+            <input id="shadow" type="range" min="0" max="30" value="9" />
+          </label>
+        </div>
+        <div class="curve-callout"><span>↳</span> Roundness affects outer corners & every stepped
+          join.</div>
+
+        <div class="divider"></div>
+        <div class="field-label spacing-label">CANVAS</div>
+        <div class="format-grid" id="formatGrid" role="group" aria-label="Canvas format">
+          <button class="format active" data-format="9:16"><span
+              class="format-icon portrait"></span><b>9:16</b><small>Story</small></button>
+          <button class="format" data-format="1:1"><span
+              class="format-icon square"></span><b>1:1</b><small>Square</small></button>
+          <button class="format" data-format="16:9"><span
+              class="format-icon landscape"></span><b>16:9</b><small>Wide</small></button>
+        </div>
+
+        <label class="field color-field background-field">
+          <span class="field-label">Background</span>
+          <span class="color-input"><input id="backgroundColor" type="color" value="#15120f" /><b
+              id="backgroundColorValue">#15120F</b></span>
+        </label>
+        <span class="field-hint">Background is only shown in preview. Exports are always transparent.</span>
+      </aside>
+
+      <section class="stage-area" aria-label="Composition preview">
+        <div class="stage-toolbar">
+          <span><i class="move-dot"></i> Drag to reposition</span>
+          <span id="canvasSize">1080 × 1920</span>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="previewCanvas" aria-label="Text composition preview"></canvas>
+          <div class="canvas-badge">PREVIEW</div>
+        </div>
+        <div class="stage-footer">
+          <span></span>
+          <button id="resetPosition">Reset position ↺</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="font-modal-overlay" id="fontModalOverlay">
+    <div class="font-modal" role="dialog" aria-labelledby="fontModalLabel" aria-modal="true">
+      <div class="font-modal-header">
+        <div class="font-modal-title">
+          <h2 id="fontModalLabel">Choose a typeface</h2>
+          <button class="font-modal-close" id="fontModalClose" aria-label="Close font picker">✕</button>
+        </div>
+        <div class="font-search-wrap">
+          <span class="font-search-icon" aria-hidden="true">⌕</span>
+          <input class="font-search" id="fontSearch" type="text" placeholder="Search fonts…" autocomplete="off" />
+        </div>
+        <div class="font-categories" id="fontCategories" role="tablist">
+          <button class="font-cat-tab active" data-cat="all">All</button>
+          <button class="font-cat-tab" data-cat="sans-serif">Sans Serif</button>
+          <button class="font-cat-tab" data-cat="serif">Serif</button>
+          <button class="font-cat-tab" data-cat="display">Display</button>
+          <button class="font-cat-tab" data-cat="handwriting">Handwriting</button>
+          <button class="font-cat-tab" data-cat="monospace">Monospace</button>
+          <button class="font-cat-tab hidden" data-cat="custom" id="customFontTab">Custom</button>
+        </div>
+      </div>
+      <div class="font-list-wrap" id="fontListWrap"></div>
+      <div class="font-modal-footer">
+        <span id="fontCount">150 fonts</span>
+        <button type="button" class="font-upload-btn" id="fontUploadBtn">↑ Upload font</button>
+        <input type="file" id="fontFileInput" accept=".ttf,.otf,.woff,.woff2" hidden />
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">PNG exported — transparent &amp; cropped.</div>
+  <script src="app.js"></script>
+</body>
+
+</html>
